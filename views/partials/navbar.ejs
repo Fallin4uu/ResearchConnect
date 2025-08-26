@@ -1,0 +1,20 @@
+<nav class="navbar">
+  <div class="container navbar-container">
+    <a href="/home" class="logo">ResearchConnect</a>
+    <ul class="nav-links">
+      <li><a href="/home" class="nav-link <%= page==='home' ? 'active' : '' %>">Home</a></li>
+      <li>
+        <a href="/registration" class="nav-link <%= page==='registration' ? 'active' : '' %>">Registration</a>
+        <ol class="dropdown">
+          <li class="drop1"><a href="/register/researcher">Researchers</a></li>
+          <li class="drop2"><a href="/register/user">Collaborators</a></li>
+          <li class="drop3"><a href="/register/investor">Investors</a></li>
+        </ol>
+      </li>
+      <li><a href="/research" class="nav-link <%= page==='research' ? 'active' : '' %>">Research</a></li>
+      <li><a href="/testimonials" class="nav-link <%= page==='testimonials' ? 'active' : '' %>">Testimonials</a></li>
+      <li><a href="/news-contact" class="nav-link <%= page==='news-contact' ? 'active' : '' %>">News & Contact</a></li>
+    </ul>
+    <!-- Placeholder for Search bar component -->
+  </div>
+</nav>
