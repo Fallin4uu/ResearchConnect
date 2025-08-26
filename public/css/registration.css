@@ -1,0 +1,50 @@
+.section {
+  padding: 4rem 1rem;
+  background-color: white;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.audience-grid {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+}
+
+.audience-card {
+  flex: 1 1 180px;
+  background-color: #fefefe;
+  padding: 2rem 1.5rem;
+  border-radius: 0.6rem;
+  box-shadow: 0 3px 6px rgb(100 100 111 / 0.2);
+  cursor: pointer;
+  font-weight: 600;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+}
+
+.audience-card:hover, .audience-card:focus {
+  box-shadow: 0 6px 15px rgb(100 100 111 / 0.35);
+  background-color: #dbeafe;
+  outline: none;
+  color: #0d6efd;
+}

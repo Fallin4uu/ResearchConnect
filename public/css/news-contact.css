@@ -1,0 +1,78 @@
+.section {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  justify-content: center;
+}
+
+.latest-news, .contact-support {
+  flex: 1 1 320px;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 3px 6px rgb(100 100 111 / 0.2);
+}
+
+.latest-news h3, .contact-support h3 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #111827;
+}
+
+.latest-news ul {
+  list-style: none;
+  padding: 0;
+  color: #374151;
+  font-weight: 500;
+}
+
+.latest-news li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.latest-news li:last-child {
+  border-bottom: none;
+}
+
+.contact-support form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-support input,
+.contact-support textarea {
+  padding: 0.7rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  border: 2px solid #cbd5e1;
+  border-radius: 5px;
+  transition: border-color 0.3s ease;
+  resize: vertical;
+}
+
+.contact-support input:focus,
+.contact-support textarea:focus {
+  border-color: #2563eb;
+  outline: none;
+}
+
+.contact-support button {
+  background-color: #3b82f6;
+  color: white;
+  font-weight: 700;
+  border: none;
+  border-radius: 6px;
+  padding: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.contact-support button:hover {
+  background-color: #2563eb;
+  transform: scale(1.05);
+}
