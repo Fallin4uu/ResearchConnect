@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Researcher Registration | ResearchConnect</title>
+  <link rel="stylesheet" href="/css/register_researcher.css" />
+</head>
+<body>
+  <%- include('partials/navbar', { page: 'registration' }) %>
+
+  <main>
+    <section class="registration-form-container">
+      <h2>Researcher Registration</h2>
+      <form id="researcherRegisterForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required />
+
+        <button type="submit">Register</button>
+      </form>
+      <p id="message" class="message"></p>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script>
+    const form = document.getElementById('researcherRegisterForm');
+    const messageEl = document.getElementById('message');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      messageEl.textContent = '';
+
+      const data = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        password: form.password.value.trim(),
+      };
+
+      try {
+        const res = await fetch('/api/researchers/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const result = await res.json();
+
+        if (res.ok) {
+          messageEl.style.color = 'green';
+          messageEl.textContent = 'Registration successful! You may now login.';
+          form.reset();
+        } else {
+          messageEl.style.color = 'red';
+          messageEl.textContent = result.error || 'Registration failed.';
+        }
+      } catch {
+        messageEl.style.color = 'red';
+        messageEl.textContent = 'Network error.';
+      }
+    });
+  </script>
+</body>
+</html>
