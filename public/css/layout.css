@@ -1,0 +1,29 @@
+/* The menu and footer. views/partials/navbar.ejs loads this file, so every page gets it. */
+body { margin: 0; }
+
+.navbar { background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); padding: 0.75rem 1.5rem; position: sticky; top: 0; z-index: 999; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+.navbar-container { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; align-items: center; justify-content: space-between; }
+.logo { font-size: 1.8rem; font-weight: 700; color: #0d6efd; text-decoration: none; letter-spacing: 2px; }
+.nav-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 2rem; }
+.nav-links > li { position: relative; }
+.nav-link { display: inline-block; text-decoration: none; color: #54657a; font-weight: 600; padding: 0.5rem 0; }
+.nav-link.active, .nav-link:hover { color: #0d6efd; }
+
+.dropdown { position: absolute; left: 0; top: 100%; margin: 0; padding: 0.5rem 0; min-width: 160px; list-style: none; background: #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1); border-radius: 4px; opacity: 0; visibility: hidden; transition: opacity 0.2s; }
+.nav-links li:hover > .dropdown, .nav-links li:focus-within > .dropdown { opacity: 1; visibility: visible; }
+.dropdown a { display: block; padding: 0.5rem 1.2rem; color: #444d57; text-decoration: none; }
+.dropdown a:hover { background: #0d6efd; color: #fff; }
+
+.footer { background: #22303c; color: #fff; padding: 1.5rem; margin-top: 2rem; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+.footer-container { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; justify-content: space-between; }
+.footer p { margin: 0; }
+.social-links a { color: #cfe2ff; margin-right: 1rem; text-decoration: none; }
+
+/* Home page: dark text that can be read on the yellow banner */
+.hero ul { list-style-position: inside; margin: 1rem 0; }
+.hero h1, .hero p, .hero li { color: #22303c; }
+.hero a { color: #0a4fb8; text-decoration: underline; }
+main > .testimonials blockquote { max-width: 800px; margin: 1rem auto; padding: 0 1rem; }
+
+html { background: #f7fafc; }
+.research-card.agriculture :not(img) { color: #fff; }
