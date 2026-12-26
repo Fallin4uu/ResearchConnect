@@ -34,10 +34,20 @@
 
 <script>
   const contactForm = document.getElementById('contactForm');
-  contactForm.addEventListener('submit', (e) => {
+  contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    alert('Thank you for contacting ResearchConnect. We will get back to you soon!');
-    contactForm.reset();
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
+      });
+      const result = await res.json();
+      alert(res.ok ? result.message : result.error);
+      if (res.ok) contactForm.reset();
+    } catch {
+      alert('Network error. Please try again.');
+    }
   });
 </script>
 

@@ -3,9 +3,8 @@ import path from 'path';
 import mongoose from 'mongoose';
 import { fileURLToPath } from 'url';
 
-import userRoutes from './routes/userRoutes.js';
-import researcherRoutes from './routes/researcherRoutes.js';
-import investorRoutes from './routes/investorRoutes.js';
+import authRoutes from './routes/authRoutes.js';
+import Contact from './models/Contact.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -23,7 +22,7 @@ app.set('views', path.join(__dirname, 'views'));
 
 // MongoDB Connection
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/researchconnect';
-mongoose.connect(MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
+mongoose.connect(MONGODB_URI)
   .then(() => console.log('MongoDB Connected'))
   .catch(err => console.error('MongoDB connection error:', err));
 
@@ -43,13 +42,25 @@ app.get('/register/user', (req, res) => res.render('register_user', { page: 'reg
 app.get('/register/researcher', (req, res) => res.render('register_researcher', { page: 'register_researcher' }));
 app.get('/register/investor', (req, res) => res.render('register_investor', { page: 'register_investor' }));
 
-// API Routes (To be created)
-app.use('/api/users', userRoutes);
-app.use('/api/researchers', researcherRoutes);
-app.use('/api/investors', investorRoutes);
+// API Routes
+app.use('/api/users', authRoutes('user'));
+app.use('/api/researchers', authRoutes('researcher'));
+app.use('/api/investors', authRoutes('investor'));
+
+app.post('/api/contact', async (req, res) => {
+  const { name, email, message } = req.body ?? {};
+  try {
+    await Contact.create({ name, email, message });
+    res.status(201).json({ message: 'Thank you for contacting ResearchConnect. We will get back to you soon!' });
+  } catch (err) {
+    const invalid = err.name === 'ValidationError';
+    if (!invalid) console.error(err);
+    res.status(invalid ? 400 : 500).json({ error: invalid ? 'Please fill in every field.' : 'Your message could not be sent. Please try again later.' });
+  }
+});
 
 // 404 handler
-app.use((req, res) => res.status(404).render('404'));
+app.use((req, res) => res.status(404).render('404', { page: '404' }));
 
 // Start Server
 app.listen(PORT, () => {
